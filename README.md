@@ -1,4 +1,4 @@
-# 從圖看機器學習
+<img width="1920" height="928" alt="image" src="https://github.com/user-attachments/assets/83a7b636-c3f8-4ae0-a416-c5b4dcf90466" /># 從圖看機器學習
 
 [English](README.en.md)
 
@@ -6,7 +6,7 @@
 這門課用 21 課走完這段演化，每一課你都親手操作圖，
 看每一代模型為什麼出現、又為什麼被下一代取代。
 
-![課程畫面](docs/screenshot.png)
+<img width="1920" height="928" alt="image" src="https://github.com/user-attachments/assets/6e7a9778-bd19-4690-9e5a-de33c97c89f1" />
 
 ## 這門課在講什麼
 
