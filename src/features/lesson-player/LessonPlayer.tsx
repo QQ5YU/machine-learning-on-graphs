@@ -26,7 +26,7 @@ interface LessonPlayerProps {
   furthestStep: number;
   onStepChange: (stepIndex: number) => void;
   /** Record that this step's goal was just produced. */
-  onGoalAchieved: (key: string) => void;
+  onGoalAchieved: (key: string, conceptTag?: string, stepId?: string) => void;
   /** Called when the learner finishes the final step. */
   onFinish: () => void;
   onDetour: (questionId: string, conceptTag: string, chosenOptionId?: string) => void;
@@ -82,7 +82,7 @@ export function LessonPlayer({
 
   const interaction = useInteraction(step, () => {
     setSolvedCurrent(true);
-    onGoalAchieved(currentStepKey);
+    onGoalAchieved(currentStepKey, step.interaction?.conceptTag, step.id);
   });
 
   const waitingToExplore =
@@ -298,7 +298,7 @@ export function LessonPlayer({
           onHintHighlight={setHintNodeIds}
           onSolved={() => {
             setSolvedCurrent(true);
-            onGoalAchieved(currentStepKey);
+            onGoalAchieved(currentStepKey, step.question?.conceptTag, step.id);
           }}
           onDetour={(chosenOptionId) =>
             onDetour(step.question!.id, step.question!.conceptTag, chosenOptionId)

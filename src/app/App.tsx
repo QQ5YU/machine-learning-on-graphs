@@ -113,13 +113,31 @@ export function App() {
     if (next) goToLesson(next.id);
   }, [currentCatalogLesson, goToLesson]);
 
-  const handleGoalAchieved = useCallback((key: string) => {
-    setProgress((prev) =>
-      prev.achievedStepKeys.includes(key)
-        ? prev
-        : { ...prev, achievedStepKeys: [...prev.achievedStepKeys, key] },
-    );
-  }, []);
+  const handleGoalAchieved = useCallback(
+    (key: string, conceptTag?: string, stepId?: string) => {
+      setProgress((prev) => {
+        if (prev.achievedStepKeys.includes(key)) return prev;
+        const lessonId = key.split('/')[0];
+        return {
+          ...prev,
+          achievedStepKeys: [...prev.achievedStepKeys, key],
+          explorations:
+            conceptTag && stepId
+              ? [
+                  ...prev.explorations,
+                  {
+                    lessonId,
+                    questionId: stepId,
+                    conceptTag,
+                    at: Date.now(),
+                  },
+                ]
+              : prev.explorations,
+        };
+      });
+    },
+    [],
+  );
 
   const handleDetour = useCallback(
     (questionId: string, conceptTag: string, chosenOptionId?: string) => {
